@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keigo's Portfolio | Web & AI Learner</title>
+  <!-- Google Fonts: 親しみやすい丸みのあるゴシック体と英字フォント -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       カラー変数・基本設定
+    ========================================= */
+    :root {
+      --bg-main: #F4F9FD;        /* 爽やかなアイスブルー背景 */
+      --bg-card: #FFFFFF;        /* カード背景 */
+      --primary: #0EA5E9;        /* メインのスカイブルー */
+      --primary-dark: #0284C7;   /* ホバー時の濃いブルー */
+      --secondary: #10B981;      /* AI・成長をイメージしたミントグリーン */
+      --accent: #FBBF24;         /* 親しみやすいイエロー */
+      --text-main: #1E293B;      /* 読みやすいダークネイビー */
+      --text-muted: #64748B;     /* サブテキスト */
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow: 0 10px 30px -5px rgba(14, 165, 233, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .en-font {
+      font-family: 'Plus Jakarta Sans', 'Zen Maru Gothic', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================
+       ヘッダー / ナビゲーション
+    ========================================= */
+    header {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      padding: 0 24px;
+    }
+
+    .nav-bar {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 999px;
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* =========================================
+       ヒーローセクション
+    ========================================= */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #E0F2FE;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(transparent 60%, #FDE68A 60%);
+      padding: 0 4px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text-main);
+      border: 2px solid #E2E8F0;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       共通セクション見出し
+    ========================================= */
+    section {
+      padding: 60px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-en {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+    }
+
+    /* =========================================
+       About（自己紹介）
+    ========================================= */
+    .about-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38BDF8, #34D399);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+      margin: 0 auto;
+    }
+
+    .about-content h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .location-tag {
+      font-size: 0.8rem;
+      background: #ECFDF5;
+      color: #059669;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .interest-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: #F1F5F9;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* =========================================
+       Works（制作実績）
+    ========================================= */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .work-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 35px -5px rgba(14, 165, 233, 0.2);
+    }
+
+    .work-thumb {
+      height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    /* 洋菓子店イメージカラー */
+    .thumb-patisserie {
+      background: linear-gradient(135deg, #FDBA74 0%, #F472B6 100%);
+    }
+
+    /* ヘアサロンイメージカラー */
+    .thumb-salon {
+      background: linear-gradient(135deg, #38BDF8 0%, #818CF8 100%);
+    }
+
+    .work-thumb-icon {
+      font-size: 2.8rem;
+      margin-bottom: 8px;
+    }
+
+    .work-thumb-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .work-body {
+      padding: 24px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-category {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .work-body h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .work-body p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .work-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 12px;
+      background: #F0F9FF;
+      color: var(--primary-dark);
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .work-link:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* =========================================
+       Interests / Learning（学びたいこと）
+    ========================================= */
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .learning-item {
+      background: var(--bg-card);
+      padding: 28px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary);
+    }
+
+    .learning-item:nth-child(2) {
+      border-top-color: var(--secondary);
+    }
+
+    .learning-item:nth-child(3) {
+      border-top-color: var(--accent);
+    }
+
+    .learning-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .learning-item h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .learning-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       フッター / Contact
+    ========================================= */
+    .contact-box {
+      background: linear-gradient(135deg, #0EA5E9 0%, #10B981 100%);
+      border-radius: var(--radius-lg);
+      padding: 48px 32px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 15px 35px rgba(14, 165, 233, 0.25);
+    }
+
+    .contact-box h2 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      opacity: 0.92;
+      margin-bottom: 24px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+
+    .btn-white:hover {
+      background: #F8FAFC;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* =========================================
+       レスポンシブ調整
+    ========================================= */
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+      .about-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 28px 20px;
+      }
+      .about-content h3, .interest-tags {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ナビゲーション -->
+  <header>
+    <nav class="nav-bar">
+      <a href="#" class="logo"><span></span>Keigo.dev</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#works">Works</a></li>
+        <li><a href="#learning">Learning</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ヒーローセクション -->
+    <section class="hero">
+      <div class="badge">📍 Ishikawa, Japan / University Student</div>
+      <h1>
+        好奇心のままに、<br>
+        <span class="highlight">WebとAIの世界</span>を学ぶ。
+      </h1>
+      <p>
+        石川県在住の大学生・Keigoのポートフォリオサイトです。<br>
+        Webデザインやフロントエンド開発、最新のAI技術など、興味を持ったものを形にしながら日々勉強しています！
+      </p>
+      <div class="hero-buttons">
+        <a href="#works" class="btn btn-primary">制作実績を見る ↓</a>
+        <a href="#about" class="btn btn-secondary">自己紹介へ</a>
+      </div>
+    </section>
+
+    <!-- 自己紹介セクション -->
+    <section id="about">
+      <div class="section-header">
+        <span class="section-en">About Me</span>
+        <h2 class="section-title">はじめまして、Keigoです！</h2>
+      </div>
+      <div class="about-card">
+        <div class="avatar" aria-hidden="true">👨‍💻</div>
+        <div class="about-content">
+          <h3>
+            Keigo
+            <span class="location-tag">石川県在住・大学生</span>
+          </h3>
+          <p>
+            石川県で大学生活を送りながら、独学や実践を通じてWeb制作とAIについて学んでいます。「まずは作ってみる！」をモットーに、お店やサービスの雰囲気に合わせたサイト制作に挑戦中です。新しい知識を吸収することが大好きなので、いろいろな分野のスキルを掛け合わせて面白いものを作れるようになりたいです。
+          </p>
+          <div class="interest-tags">
+            <span class="tag">#Web制作</span>
+            <span class="tag">#HTML / CSS / JS</span>
+            <span class="tag">#生成AI活用</span>
+            <span class="tag">#UIデザイン</span>
+            <span class="tag">#石川県</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 制作実績セクション -->
+    <section id="works">
+      <div class="section-header">
+        <span class="section-en">My Works</span>
+        <h2 class="section-title">これまでの制作例</h2>
+      </div>
+      <div class="works-grid">
+        
+        <!-- 制作実績1：洋菓子店 -->
+        <article class="work-card">
+          <div class="work-thumb thumb-patisserie">
+            <div class="work-thumb-icon">🍰</div>
+            <div class="work-thumb-title en-font">Pâtisserie Lumière</div>
+          </div>
+          <div class="work-body">
+            <span class="work-category">架空の洋菓子店 Webサイト</span>
+            <h3>Pâtisserie Lumière（パティスリー・ルミエール）</h3>
+            <p>
+              温かみのあるスイーツの世界観を表現した架空の洋菓子店のサイトです。商品の魅力やお店のこだわりが伝わるレイアウト・配色を意識して制作しました。
+            </p>
+            <a href="https://keigo-portfolio.github.io/P-tisserie-Lumi-re/" target="_blank" rel="noopener noreferrer" class="work-link">
+              サイトを見てみる ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- 制作実績2：ヘアサロン -->
+        <article class="work-card">
+          <div class="work-thumb thumb-salon">
+            <div class="work-thumb-icon">✂️</div>
+            <div class="work-thumb-title en-font">HAIR SALON LUMINA</div>
+          </div>
+          <div class="work-body">
+            <span class="work-category">架空のヘアサロン Webサイト</span>
+            <h3>LUMINA（ルミナ）</h3>
+            <p>
+              清潔感と洗練された雰囲気をテーマにした架空の美容室サイトです。メニューの見やすさや、初めて訪れるお客様にも安心感を与えられる構成を目指しました。
+            </p>
+            <a href="https://keigo-portfolio.github.io/LUMINA/" target="_blank" rel="noopener noreferrer" class="work-link">
+              サイトを見てみる ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 学びたいことセクション -->
+    <section id="learning">
+      <div class="section-header">
+        <span class="section-en">Curiosity & Goals</span>
+        <h2 class="section-title">これから学びたいこと</h2>
+      </div>
+      <div class="learning-grid">
+        <div class="learning-item">
+          <span class="learning-icon">🎨</span>
+          <h3>より魅力的なWeb制作</h3>
+          <p>アニメーションやJavaScriptを使った動きのある表現、モダンなUI/UXデザインをさらに深く学びたいです。</p>
+        </div>
+        <div class="learning-item">
+          <span class="learning-icon">🤖</span>
+          <h3>AIの活用・アプリ開発</h3>
+          <p>生成AIを制作ワークフローに取り入れるだけでなく、APIを使った便利なWebツール開発にも挑戦したいです。</p>
+        </div>
+        <div class="learning-item">
+          <span class="learning-icon">🚀</span>
+          <h3>幅広い知識の吸収</h3>
+          <p>プログラミングやデザイン以外にも、マーケティングや企画など「価値を届ける仕組み」を幅広く学びたいと思っています。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- コンタクトセクション -->
+    <section id="contact">
+      <div class="contact-box">
+        <h2>お気軽にご連絡ください！</h2>
+        <p>
+          Web制作の練習やAIについての情報交換など、いろいろなお話ができたら嬉しいです。GitHubでも制作物を公開しています。
+        </p>
+        <a href="https://github.com/keigo-portfolio" target="_blank" rel="noopener noreferrer" class="btn btn-white">
+          GitHubプロフィールを見る ↗
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Keigo's Portfolio. Made in Ishikawa.</p>
+  </footer>
+
+</body>
+</html>
